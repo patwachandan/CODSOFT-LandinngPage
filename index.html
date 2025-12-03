@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Simple HTML CSS JS Landing Page</title>
+
+<style>
+    *{
+        margin:0;
+        padding:0;
+        box-sizing:border-box;
+        font-family:Arial, sans-serif;
+    }
+
+    body{
+        background:#f5f7fa;
+        color:#333;
+    }
+
+    
+
+
+
+    nav{
+        background:white;
+        padding:20px;
+        box-shadow:0 2px 5px rgba(0,0,0,0.1);
+        position:sticky;
+        top:0;
+        z-index:100;
+        text-align:center;
+        font-size:22px;
+        font-weight:bold;
+        color:#007bff;
+    }
+
+    
+
+
+    .hero{
+        height:90vh;
+        background:url("https://source.unsplash.com/1600x900/?coding,technology") center/cover no-repeat;
+        display:flex;
+        justify-content:center;
+        align-items:center;
+        flex-direction:column;
+        text-align:center;
+        color:white;
+        padding:20px;
+        background-attachment:fixed;
+    }
+
+    .hero h1{
+        font-size:3rem;
+        animation:fadeIn 2s;
+        color: aquamarine;
+    }
+
+    .hero p{
+        font-size:1.3rem;
+        margin:10px 0 20px;
+        animation:fadeIn 3s;
+        color: burlywood;
+    }
+
+    .hero button{
+        padding:12px 25px;
+        border:none;
+        background:#007bff;
+        color:white;
+        font-size:1.1rem;
+        border-radius:6px;
+        cursor:pointer;
+        animation:fadeIn 3.5s;
+    }
+
+   
+
+
+
+
+
+
+    section{
+        padding:60px 20px;
+        text-align:center;
+    }
+
+
+    
+
+
+
+
+    .services-box{
+        display:flex;
+        gap:20px;
+        justify-content:center;
+        flex-wrap:wrap;
+        margin-top:30px;
+    }
+
+    .box{
+        width:260px;
+        background:white;
+        padding:25px;
+        border-radius:10px;
+        box-shadow:0 4px 10px rgba(0,0,0,0.1);
+        transition:.3s;
+        opacity:0;                      /* JS animation */
+        transform:translateY(40px);     /* JS animation */
+    }
+
+    .box:hover{
+        transform:translateY(-10px);
+        box-shadow:0 8px 20px rgba(0,0,0,0.2);
+    }
+
+    
+
+
+
+
+    .about{
+        background:#eef3f8;
+    }
+
+    
+
+
+
+
+    .cta button{
+        padding:12px 30px;
+        font-size:1.2rem;
+        background:#28a745;
+        border:none;
+        color:white;
+        border-radius:5px;
+        cursor:pointer;
+    }
+
+    
+
+
+
+    footer{
+        background:#222;
+        color:white;
+        padding:20px;
+        text-align:center;
+        margin-top:20px;
+    }
+
+   
+
+
+
+
+    @keyframes fadeIn{
+        from{opacity:0;}
+        to{opacity:1;}
+    }
+
+</style>
+</head>
+<body>
+
+
+
+
+
+
+
+<nav>My Simple Landing Page</nav>
+
+
+
+
+
+
+<section class="hero">
+    <h1 class="first">Welcome to My Website</h1>
+    <p class="second">Create simple and beautiful webpages easily</p>
+    <button onclick="showMessage()">Get Started</button>
+</section>
+
+
+
+
+<section>
+    <h2>Our Services</h2>
+    <div class="services-box">
+        <div class="box reveal">
+            <h3>Web Design</h3>
+            <p>Simple and creative UI designs.</p>
+        </div>
+
+        <div class="box reveal">
+            <h3>Development</h3>
+            <p>Clean and responsive coding.</p>
+        </div>
+
+        <div class="box reveal">
+            <h3>Support</h3>
+            <p>24/7 technical support for clients.</p>
+        </div>
+    </div>
+</section>
+
+
+
+
+
+
+<section class="about">
+    <h2>About Us</h2>
+    <p style="max-width:700px; margin:auto; font-size:1.1rem;">
+        We create easy and beautiful websites using only HTML, CSS, and JavaScript.
+        Our goal is to teach beginners how to build amazing UI without frameworks.
+    </p>
+</section>
+
+
+
+
+
+
+<section class="cta">
+    <h2>Start Your Journey Today!</h2>
+    <br>
+    <button onclick="alert('Thanks for contacting us!')">Contact Us</button>
+</section>
+
+
+
+
+
+
+<footer>
+    © 2025 Simple Landing Page | All Rights Reserved
+</footer>
+
+
+
+
+
+<script>
+
+   
+
+    function showMessage(){
+        alert("Welcome! Let's start learning HTML, CSS, and JS.");
+    }
+
+    
+
+
+    
+    const reveals = document.querySelectorAll(".reveal");
+
+    function revealOnScroll(){
+        for(let i=0; i<reveals.length; i++){
+            let windowHeight = window.innerHeight;
+            let elementTop = reveals[i].getBoundingClientRect().top;
+
+            if(elementTop < windowHeight - 100){
+                reveals[i].style.opacity = "1";
+                reveals[i].style.transform = "translateY(0)";
+                reveals[i].style.transition = "1s";
+            }
+        }
+    }
+
+    window.addEventListener("scroll", revealOnScroll);
+
+</script>
+
+</body>
+</html>
